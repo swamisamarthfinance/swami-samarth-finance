@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री स्वामी समर्थ फायनान्शिअल सर्विसेस</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #ff6600, #ff9933); color: white; padding: 30px; text-align: center; box-shadow: 0 5px 20px rgba(255,102,0,0.3); }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 30px 0; }
+        .stat-card { background: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .stat-card .num { font-size: 2em; font-weight: bold; color: #ff6600; }
+        .dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #ff6600; margin-bottom: 20px; font-size: 1.3em; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px; }
+        .btn { background: #ff6600; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; }
+        .btn:hover { background: #e55d00; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #ff6600; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .status { padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; }
+        .status-new { background: #fff3cd; color: #856404; }
+        .status-processing { background: #cce5ff; color: #004085; }
+        .status-approved { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        @media (max-width: 768px) { .dashboard { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚩 श्री स्वामी समर्थ फायनान्शिअल सर्विसेस</h1>
+        <p>📞 +91 7066886868 | ✉️ shreeswamisamarthcollection9@gmail.com</p>
+        <p style="margin-top:15px; font-size:1.2em;">📍 महाराष्ट्र | कर्नाटक | गोवा | गुजरात | संपूर्ण भारत</p>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card"><div class="num" id="totalLeads">0</div><div>एकूण लीड्स</div></div>
+            <div class="stat-card"><div class="num" id="activeLeads">0</div><div>सक्रिय लीड्स</div></div>
+            <div class="stat-card"><div class="num" id="approvedLoans">0</div><div>मंजूर लोन्स</div></div>
+            <div class="stat-card"><div class="num" id="totalCommission">₹0</div><div>एकूण कमिशन</div></div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>📝 नवीन लीड जोडा</h3>
+                <form id="leadForm">
+                    <div class="form-group"><label>पूर्ण नाव *</label><input type="text" id="customerName" required></div>
+                    <div class="form-group"><label>मोबाईल नंबर *</label><input type="tel" id="mobileNumber" required></div>
+                    <div class="form-group"><label>ईमेल</label><input type="email" id="email"></div>
+                    <div class="form-group"><label>पत्ता *</label><textarea id="address" required></textarea></div>
+                    <div class="form-group"><label>शहर *</label><input type="text" id="city" required></div>
+                    <div class="form-group"><label>राज्य *</label><select id="state" required><option value="">निवडा</option><option>महाराष्ट्र</option><option>कर्नाटक</option><option>गोवा</option><option>गुजरात</option><option>मध्य प्रदेश</option><option>राजस्थान</option><option>उत्तर प्रदेश</option><option>दिल्ली</option><option>इतर</option></select></div>
+                    <div class="form-group"><label>लोन प्रकार *</label><select id="loanType" required><option value="">निवडा</option><option>होम लोन</option><option>पर्सनल लोन</option><option>बिझनेस लोन</option><option>कार लोन</option><option>एज्युकेशन लोन</option><option>गोल्ड लोन</option><option>मॉर्गेज लोन</option><option>क्रेडिट कार्ड</option></select></div>
+                    <div class="form-group"><label>लोन रक्कम (₹)</label><input type="number" id="loanAmount"></div>
+                    <div class="form-group"><label>स्टाफ मेंबर</label><select id="staffMember"><option value="">निवडा</option><option>राजेश शर्मा - महाराष्ट्र</option><option>सुरेश पाटील - कर्नाटक</option><option>अनिता देसाई - गोवा</option><option>प्रकाश मेहता - गुजरात</option></select></div>
+                    <button type="submit" class="btn">✅ लीड सेव्ह करा</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>📊 लीड ट्रॅकिंग</h3>
+                <div style="margin-bottom:15px;">
+                    <select id="filterStatus" onchange="filterLeads()" style="padding:8px; margin-right:10px;">
+                        <option value="all">सर्व स्टेटस</option><option value="new">नवीन</option><option value="processing">प्रोसेसिंग</option><option value="approved">मंजूर</option><option value="rejected">नाकारले</option>
+                    </select>
+                    <input type="text" id="searchLead" placeholder="🔍 शोधा..." onkeyup="filterLeads()" style="padding:8px;">
+                </div>
+                <div style="overflow-x:auto;">
+                    <table><thead><tr><th>ID</th><th>नाव</th><th>मोबाईल</th><th>राज्य</th><th>लोन</th><th>रक्कम</th><th>स्टेटस</th><th>दिवस</th><th>कृती</th></tr></thead><tbody id="leadsBody"></tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let leads = JSON.parse(localStorage.getItem('swamiLeads')) || [];
+        let idCounter = parseInt(localStorage.getItem('leadIdCounter')) || 1000;
+
+        const commissionRates = {'होम लोन':1.5,'पर्सनल लोन':2,'बिझनेस लोन':2.5,'कार लोन':1.5,'एज्युकेशन लोन':1,'गोल्ड लोन':1,'मॉर्गेज लोन':2,'क्रेडिट कार्ड':3};
+
+        document.getElementById('leadForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const lead = {
+                id: 'SSL'+(idCounter++),
+                customerName: document.getElementById('customerName').value,
+                mobileNumber: document.getElementById('mobileNumber').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                loanType: document.getElementById('loanType').value,
+                loanAmount: parseFloat(document.getElementById('loanAmount').value) || 0,
+                staffMember: document.getElementById('staffMember').value,
+                status: 'new',
+                createdAt: new Date().toISOString()
+            };
+            leads.unshift(lead);
+            localStorage.setItem('swamiLeads', JSON.stringify(leads));
+            localStorage.setItem('leadIdCounter', idCounter.toString());
+            this.reset();
+            alert('✅ लीड सेव्ह झाली! ID: '+lead.id);
+            renderLeads();
+        });
+
+        function getDays(date){ return Math.ceil((new Date()-new Date(date))/(1000*60*60*24)); }
+
+        function getStatusBadge(s){
+            const b={new:'status-new',processing:'status-processing',approved:'status-approved',rejected:'status-rejected'};
+            return b[s]||'';
+        }
+
+        function renderLeads(filtered=null){
+            const data = filtered || leads;
+            const tbody = document.getElementById('leadsBody');
+            tbody.innerHTML = data.map(l=>`
+                <tr>
+                    <td><b>${l.id}</b></td>
+                    <td>${l.customerName}</td>
+                    <td>${l.mobileNumber}</td>
+                    <td>${l.state}</td>
+                    <td>${l.loanType}</td>
+                    <td>₹${l.loanAmount.toLocaleString('en-IN')}</td>
+                    <td><span class="status ${getStatusBadge(l.status)}">${l.status}</span></td>
+                    <td>${getDays(l.createdAt)} दिवस</td>
+                    <td>
+                        <select onchange="updateStatus('${l.id}', this.value)" style="padding:5px;">
+                            <option value="">बदला</option>
+                            <option value="new">नवीन</option>
+                            <option value="processing">प्रोसेसिंग</option>
+                            <option value="approved">मंजूर</option>
+                            <option value="rejected">नाकारले</option>
+                        </select>
+                        <button onclick="deleteLead('${l.id}')" style="background:red;color:white;border:none;padding:5px;cursor:pointer;margin-left:5px;">X</button>
+                    </td>
+                </tr>
+            `).join('');
+            updateStats();
+        }
+
+        function updateStatus(id, newStatus){
+            if(!newStatus) return;
+            const lead = leads.find(l=>l.id===id);
+            if(lead){ lead.status=newStatus; lead.updatedAt=new Date().toISOString(); }
+            localStorage.setItem('swamiLeads', JSON.stringify(leads));
+            renderLeads();
+        }
+
+        function deleteLead(id){
+            if(confirm('डिलीट करायची खात्री आहे?')){
+                leads = leads.filter(l=>l.id!==id);
+                localStorage.setItem('swamiLeads', JSON.stringify(leads));
+                renderLeads();
+            }
+        }
+
+        function filterLeads(){
+            const status = document.getElementById('filterStatus').value;
+            const search = document.getElementById('searchLead').value.toLowerCase();
+            let filtered = leads;
+            if(status!=='all') filtered = filtered.filter(l=>l.status===status);
+            if(search) filtered = filtered.filter(l=>l.customerName.toLowerCase().includes(search)||l.mobileNumber.includes(search));
+            renderLeads(filtered);
+        }
+
+        function updateStats(){
+            document.getElementById('totalLeads').textContent = leads.length;
+            document.getElementById('activeLeads').textContent = leads.filter(l=>l.status==='new'||l.status==='processing').length;
+            document.getElementById('approvedLoans').textContent = leads.filter(l=>l.status==='approved').length;
+            const totalComm = leads.filter(l=>l.status==='approved').reduce((s,l)=>s+(l.loanAmount*(commissionRates[l.loanType]||2)/100),0);
+            document.getElementById('totalCommission').textContent = '₹'+totalComm.toLocaleString('en-IN');
+        }
+
+        renderLeads();
+    </script>
+</body>
+</html>
